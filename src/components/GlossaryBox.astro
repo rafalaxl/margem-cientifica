@@ -1,0 +1,9 @@
+---
+const { terms } = Astro.props;
+---
+<aside class="callout glossary" id="glossario">
+  <span class="label">Dicionário desta edição · termos difíceis em português claro</span>
+  <dl class="gloss">
+    {terms.map(([t, d]) => (<div><dt>{t}</dt><dd>{d}</dd></div>))}
+  </dl>
+</aside>

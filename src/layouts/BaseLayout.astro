@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+const { title, description = 'Uma edição científica por dia, explicada para qualquer pessoa curiosa.' } = Astro.props;
+const site = Astro.site;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Margem Científica</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="alternate" type="application/rss+xml" title="Margem Científica" href="/rss.xml" />
+    <script is:inline>
+      try {
+        var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = t;
+        var f = localStorage.getItem('fs'); if (f) document.documentElement.dataset.fs = f;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="progress"></div>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="/">Margem <span>Científica</span></a>
+        <nav class="main">
+          <a href="/">Edição de hoje</a>
+          <a href="/#arquivo">Arquivo</a>
+          <a href="/sobre/">Sobre</a>
+          <a href="/rss.xml">RSS</a>
+        </nav>
+        <div class="tools">
+          <button id="fs-down" aria-label="Diminuir fonte">A−</button>
+          <button id="fs-up" aria-label="Aumentar fonte">A+</button>
+          <button id="theme" aria-label="Alternar tema">Tema</button>
+        </div>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="site">
+      <div class="wrap">Margem Científica · conteúdo produzido com apoio de IA a partir de bases científicas abertas (Europe PMC, UniProt). Evidência e hipótese sempre separadas.</div>
+    </footer>
+    <script is:inline>
+      var r = document.documentElement;
+      document.getElementById('theme').onclick = function () {
+        var n = r.dataset.theme === 'dark' ? 'light' : 'dark'; r.dataset.theme = n; localStorage.setItem('theme', n);
+      };
+      var order = ['s', 'm', 'l'];
+      function step(d) {
+        var i = order.indexOf(r.dataset.fs || 'm'); i = Math.min(2, Math.max(0, i + d));
+        r.dataset.fs = order[i]; localStorage.setItem('fs', order[i]);
+      }
+      document.getElementById('fs-down').onclick = function () { step(-1); };
+      document.getElementById('fs-up').onclick = function () { step(1); };
+      addEventListener('scroll', function () {
+        var h = document.documentElement; var p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+        document.getElementById('progress').style.width = (p * 100) + '%';
+      }, { passive: true });
+    </script>
+  </body>
+</html>

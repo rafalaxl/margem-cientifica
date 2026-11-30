@@ -1,0 +1,244 @@
+{
+ "model": "F(n) = 1 - (1 - e)^n, com e variável entre indivíduos (log-normal, sigma=0,30)",
+ "params": {
+  "threshold": 0.3,
+  "e_nativa": 0.002,
+  "e_pulmao": 0.19,
+  "e_figado": 0.26,
+  "e_meia_dose": 0.1
+ },
+ "xLabel": "número de injeções",
+ "yLabel": "fração de células editadas",
+ "threshold": 0.3,
+ "thresholdLabel": "meta terapêutica ilustrativa (30%)",
+ "chart1Title": "Gráfico 1 · Células editadas conforme as injeções se somam",
+ "chart2Title": "Gráfico 2 · Injeções necessárias para atingir 30% (500 simulações)",
+ "metricColumnLabel": "Injeções até 30%",
+ "xUnit": "injeções",
+ "n_monte_carlo": 500,
+ "seed": 2025,
+ "disclaimer": "Modelo computacional exploratório com parâmetros ilustrativos; não é previsão clínica, médica ou industrial.",
+ "xMax": 10,
+ "scenarios": {
+  "native": {
+   "label": "Cas9 nativa (baixa eficiência)",
+   "shortLabel": "Nativa",
+   "color": "#8a8579",
+   "series": [
+    [
+     0,
+     0.0
+    ],
+    [
+     1,
+     0.002
+    ],
+    [
+     2,
+     0.004
+    ],
+    [
+     3,
+     0.006
+    ],
+    [
+     4,
+     0.008
+    ],
+    [
+     5,
+     0.01
+    ],
+    [
+     6,
+     0.0119
+    ],
+    [
+     7,
+     0.0139
+    ],
+    [
+     8,
+     0.0159
+    ],
+    [
+     9,
+     0.0179
+    ],
+    [
+     10,
+     0.0198
+    ]
+   ],
+   "mc_median": 11.0,
+   "mc_p10": 11.0,
+   "mc_p90": 11.0,
+   "mc_fraction_reaching": 0.0
+  },
+  "lung": {
+   "label": "Cas9 otimizada, pulmão (~19% por injeção)",
+   "shortLabel": "Pulmão ~19%",
+   "color": "#1E7F9C",
+   "series": [
+    [
+     0,
+     0.0
+    ],
+    [
+     1,
+     0.19
+    ],
+    [
+     2,
+     0.3439
+    ],
+    [
+     3,
+     0.4686
+    ],
+    [
+     4,
+     0.5695
+    ],
+    [
+     5,
+     0.6513
+    ],
+    [
+     6,
+     0.7176
+    ],
+    [
+     7,
+     0.7712
+    ],
+    [
+     8,
+     0.8147
+    ],
+    [
+     9,
+     0.8499
+    ],
+    [
+     10,
+     0.8784
+    ]
+   ],
+   "mc_median": 2.0,
+   "mc_p10": 2.0,
+   "mc_p90": 3.0,
+   "mc_fraction_reaching": 1.0
+  },
+  "liver": {
+   "label": "Cas9 otimizada, fígado (~26% por injeção)",
+   "shortLabel": "Fígado ~26%",
+   "color": "#7C9A82",
+   "series": [
+    [
+     0,
+     0.0
+    ],
+    [
+     1,
+     0.26
+    ],
+    [
+     2,
+     0.4524
+    ],
+    [
+     3,
+     0.5948
+    ],
+    [
+     4,
+     0.7001
+    ],
+    [
+     5,
+     0.7781
+    ],
+    [
+     6,
+     0.8358
+    ],
+    [
+     7,
+     0.8785
+    ],
+    [
+     8,
+     0.9101
+    ],
+    [
+     9,
+     0.9335
+    ],
+    [
+     10,
+     0.9508
+    ]
+   ],
+   "mc_median": 2.0,
+   "mc_p10": 1.0,
+   "mc_p90": 2.0,
+   "mc_fraction_reaching": 1.0
+  },
+  "half": {
+   "label": "Cas9 otimizada, meia dose (~10%)",
+   "shortLabel": "Meia dose ~10%",
+   "color": "#B8522E",
+   "series": [
+    [
+     0,
+     0.0
+    ],
+    [
+     1,
+     0.1
+    ],
+    [
+     2,
+     0.19
+    ],
+    [
+     3,
+     0.271
+    ],
+    [
+     4,
+     0.3439
+    ],
+    [
+     5,
+     0.4095
+    ],
+    [
+     6,
+     0.4686
+    ],
+    [
+     7,
+     0.5217
+    ],
+    [
+     8,
+     0.5695
+    ],
+    [
+     9,
+     0.6126
+    ],
+    [
+     10,
+     0.6513
+    ]
+   ],
+   "mc_median": 4.0,
+   "mc_p10": 3.0,
+   "mc_p90": 6.0,
+   "mc_fraction_reaching": 1.0
+  }
+ }
+}

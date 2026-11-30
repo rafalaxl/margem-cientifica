@@ -1,0 +1,291 @@
+{
+ "model": "dW/dt = produção - k·W, com k_sono=0.05 e k_vigília=0.008 por hora",
+ "params": {
+  "prod": 1.0,
+  "k_awake": 0.008,
+  "k_sleep": 0.05,
+  "threshold": 52.0
+ },
+ "xLabel": "dia",
+ "yLabel": "resíduo ao acordar (unid. arbitrárias)",
+ "threshold": 52.0,
+ "thresholdLabel": "nível de alerta",
+ "chart1Title": "Gráfico 1 · Resíduo acumulado ao acordar, dia após dia",
+ "chart2Title": "Gráfico 2 · Dia em que o nível de alerta é cruzado (500 simulações)",
+ "metricColumnLabel": "Dia de cruzamento",
+ "xUnit": "dias",
+ "n_monte_carlo": 500,
+ "seed": 2025,
+ "disclaimer": "Modelo computacional exploratório com parâmetros ilustrativos; não é previsão clínica, médica ou industrial.",
+ "xMax": 14,
+ "scenarios": {
+  "s8": {
+   "label": "8 h de sono por noite",
+   "shortLabel": "8 h regulares",
+   "color": "#1E7F9C",
+   "series": [
+    [
+     1,
+     23.328
+    ],
+    [
+     2,
+     34.605
+    ],
+    [
+     3,
+     41.184
+    ],
+    [
+     4,
+     45.022
+    ],
+    [
+     5,
+     47.261
+    ],
+    [
+     6,
+     48.567
+    ],
+    [
+     7,
+     49.329
+    ],
+    [
+     8,
+     49.774
+    ],
+    [
+     9,
+     50.034
+    ],
+    [
+     10,
+     50.185
+    ],
+    [
+     11,
+     50.273
+    ],
+    [
+     12,
+     50.325
+    ],
+    [
+     13,
+     50.355
+    ],
+    [
+     14,
+     50.372
+    ]
+   ],
+   "mc_median": 15.0,
+   "mc_p10": 5.0,
+   "mc_p90": 15.0,
+   "mc_fraction_reaching": 0.392
+  },
+  "s6": {
+   "label": "6 h de sono por noite",
+   "shortLabel": "6 h crônicas",
+   "color": "#B8522E",
+   "series": [
+    [
+     1,
+     23.956
+    ],
+    [
+     2,
+     36.651
+    ],
+    [
+     3,
+     44.727
+    ],
+    [
+     4,
+     49.864
+    ],
+    [
+     5,
+     53.132
+    ],
+    [
+     6,
+     55.211
+    ],
+    [
+     7,
+     56.534
+    ],
+    [
+     8,
+     57.375
+    ],
+    [
+     9,
+     57.91
+    ],
+    [
+     10,
+     58.25
+    ],
+    [
+     11,
+     58.467
+    ],
+    [
+     12,
+     58.605
+    ],
+    [
+     13,
+     58.692
+    ],
+    [
+     14,
+     58.748
+    ]
+   ],
+   "mc_median": 5.0,
+   "mc_p10": 4.0,
+   "mc_p90": 15.0,
+   "mc_fraction_reaching": 0.884
+  },
+  "sw": {
+   "label": "5 h na semana e 10 h no fim de semana",
+   "shortLabel": "5 h + 10 h",
+   "color": "#8a8579",
+   "series": [
+    [
+     1,
+     24.233
+    ],
+    [
+     2,
+     37.673
+    ],
+    [
+     3,
+     46.601
+    ],
+    [
+     4,
+     52.531
+    ],
+    [
+     5,
+     56.471
+    ],
+    [
+     6,
+     50.682
+    ],
+    [
+     7,
+     47.584
+    ],
+    [
+     8,
+     53.184
+    ],
+    [
+     9,
+     56.904
+    ],
+    [
+     10,
+     59.376
+    ],
+    [
+     11,
+     61.017
+    ],
+    [
+     12,
+     62.107
+    ],
+    [
+     13,
+     53.697
+    ],
+    [
+     14,
+     49.198
+    ]
+   ],
+   "mc_median": 4.0,
+   "mc_p10": 4.0,
+   "mc_p90": 10.0,
+   "mc_fraction_reaching": 0.966
+  },
+  "nap": {
+   "label": "6 h de sono + cochilo de 30 min",
+   "shortLabel": "6 h + cochilo",
+   "color": "#7C9A82",
+   "series": [
+    [
+     1,
+     23.389
+    ],
+    [
+     2,
+     35.202
+    ],
+    [
+     3,
+     42.398
+    ],
+    [
+     4,
+     46.782
+    ],
+    [
+     5,
+     49.452
+    ],
+    [
+     6,
+     51.079
+    ],
+    [
+     7,
+     52.07
+    ],
+    [
+     8,
+     52.674
+    ],
+    [
+     9,
+     53.042
+    ],
+    [
+     10,
+     53.266
+    ],
+    [
+     11,
+     53.403
+    ],
+    [
+     12,
+     53.486
+    ],
+    [
+     13,
+     53.536
+    ],
+    [
+     14,
+     53.567
+    ]
+   ],
+   "mc_median": 8.0,
+   "mc_p10": 5.0,
+   "mc_p90": 15.0,
+   "mc_fraction_reaching": 0.582
+  }
+ }
+}

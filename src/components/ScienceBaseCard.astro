@@ -1,0 +1,41 @@
+---
+import proteins from '../data/uniprot.json';
+const { paper, showProteins = false } = Astro.props;
+const ptName = {
+  CDKN2A: 'Inibidor de quinase dependente de ciclina 2A (p16)',
+  CDKN1A: 'Inibidor de quinase dependente de ciclina 1 (p21)',
+  TP53: 'Proteína supressora de tumor p53',
+};
+const fnShort = {
+  CDKN2A: 'Freia a multiplicação celular ao travar as enzimas CDK4 e CDK6 (proteína p16, marcador clássico de senescência).',
+  CDKN1A: 'Controla o avanço do ciclo celular e paralisa a divisão quando há dano ao DNA; atua junto com a proteína p53 (p21).',
+  TP53: 'Proteína reguladora que lê sinais de dano no DNA e decide entre pausar a divisão, acionar reparo ou programar a morte da célula (p53).',
+};
+const ptLoc = {
+  Cytoplasm: 'Citoplasma',
+  Nucleus: 'Núcleo',
+  'Nucleus, PML body': 'Núcleo (corpos PML)',
+  'Endoplasmic reticulum': 'Retículo endoplasmático',
+};
+---
+<div class="card" style="margin: 1.5rem 0;">
+  <span class="label">Base científica</span>
+  <h4 style="margin-top:.4rem">{paper.title}</h4>
+  <div>{paper.authors} · <em>{paper.journal}</em> · {paper.year} · licença: {paper.license}</div>
+  <div class="mono" style="margin-top:.4rem">
+    {paper.links.map(([t, u], i) => <><a href={u}>{t}</a>{i < paper.links.length - 1 ? ' · ' : ''}</>)}
+  </div>
+</div>
+{showProteins && (
+  <div class="cards">
+    {proteins.map((p) => (
+      <div class="card">
+        <h4>{p.gene}</h4>
+        <div><b>{ptName[p.gene] ?? p.name}</b></div>
+        <div class="mono"><a href={`https://www.uniprot.org/uniprotkb/${p.accession}`}>{p.accession}</a> · {p.length} aminoácidos</div>
+        <div style="margin:.4rem 0">{fnShort[p.gene]}</div>
+        <div class="meta">Localização celular (UniProt): {p.location.map((l) => ptLoc[l] ?? l).join(', ')}</div>
+      </div>
+    ))}
+  </div>
+)}

@@ -1,0 +1,117 @@
+---
+const { sim, edition } = Astro.props;
+const keys = Object.keys(sim.scenarios);
+const xs = keys.flatMap((k) => sim.scenarios[k].series.map((s) => s[0]));
+const xMin = Math.min(...xs), xMax = Math.max(...xs);
+const ys = keys.flatMap((k) => sim.scenarios[k].series.map((s) => s[1]));
+const yMax = Math.max(...ys, sim.threshold) * 1.12;
+const W = 640, H = 350, m = { l: 54, r: 22, t: 24, b: 40 };
+const sx = (a) => m.l + ((a - xMin) / (xMax - xMin)) * (W - m.l - m.r);
+const sy = (v) => H - m.b - (v / yMax) * (H - m.t - m.b);
+const path = (k) => sim.scenarios[k].series.map((s, i) => `${i ? 'L' : 'M'}${sx(s[0]).toFixed(1)},${sy(s[1]).toFixed(1)}`).join(' ');
+
+function niceTicks(lo, hi, target = 6) {
+  const span = hi - lo;
+  const raw = span / target;
+  const mag = Math.pow(10, Math.floor(Math.log10(raw || 1)));
+  const candidates = [1, 2, 2.5, 5, 10].map((c) => c * mag);
+  const step = candidates.find((c) => span / c <= target + 1) ?? candidates[candidates.length - 1];
+  const out = [];
+  const start = Math.ceil(lo / step) * step;
+  for (let v = start; v <= hi + 1e-9; v += step) out.push(Number(v.toFixed(4)));
+  if (out[0] > lo && (out[0] - lo) / span > 0.08) out.unshift(lo);
+  if (out[out.length - 1] < hi && (hi - out[out.length - 1]) / span > 0.08) out.push(hi);
+  return out;
+}
+
+const ticks = niceTicks(xMin, xMax, 5);
+const yTicks = niceTicks(0, yMax, 4);
+const W2 = 640, H2 = 64 + keys.length * 46;
+const bx = (a) => 195 + ((a - xMin) / (xMax - xMin)) * (W2 - 245);
+const cl = (a) => Math.max(xMin, Math.min(a, sim.xMax));
+const br = (v) => {
+  const n = Number(v);
+  const s = Number.isInteger(n) ? String(n) : String(Number(n.toFixed(1)));
+  return s.replace('.', ',');
+};
+const fmt = (v) => (v > sim.xMax ? `>${br(sim.xMax)}` : br(v));
+const fmtRange = (lo, hi) => (lo > sim.xMax && hi > sim.xMax ? `>${br(sim.xMax)}` : `${fmt(lo)}–${fmt(hi)}`);
+const fmtPct = (f) => {
+  if (f <= 0) return '0%';
+  const p = f * 100;
+  if (p < 1) return `${p.toFixed(1).replace('.', ',')}%`;
+  return `${Math.round(p)}%`;
+};
+---
+<div class="chart" data-chart>
+  <h3 style="font-size:1.1rem">{sim.chart1Title}</h3>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={sim.chart1Title}>
+    <g class="grid">
+      {yTicks.map((v) => (
+        <>
+          <line x1={m.l} x2={W - m.r} y1={sy(v)} y2={sy(v)} opacity="0.55" />
+          <text x={m.l - 8} y={sy(v) + 4} text-anchor="end">{br(v)}</text>
+        </>
+      ))}
+      {ticks.map((a) => (
+        <>
+          <line x1={sx(a)} x2={sx(a)} y1={m.t} y2={H - m.b} opacity="0.55" />
+          <text x={sx(a)} y={H - 22} text-anchor="middle">{br(a)}</text>
+        </>
+      ))}
+    </g>
+    <line x1={m.l} x2={W - m.r} y1={sy(sim.threshold)} y2={sy(sim.threshold)} stroke="#B8522E" stroke-dasharray="5 4" stroke-width="1.5" />
+    <text x={m.l + 6} y={sy(sim.threshold) - 6}>{sim.thresholdLabel}</text>
+    <text x={W / 2} y={H - 4} text-anchor="middle">{sim.xLabel}</text>
+    <text x="8" y="14">{sim.yLabel}</text>
+    {keys.map((k) => <path data-key={k} d={path(k)} fill="none" stroke={sim.scenarios[k].color} stroke-width="2.5" />)}
+  </svg>
+  <div class="legend">
+    {keys.map((k) => <button data-key={k} type="button"><i style={`background:${sim.scenarios[k].color}`}></i>{sim.scenarios[k].label}</button>)}
+  </div>
+  <h3 style="font-size:1.1rem; margin-top:2rem">{sim.chart2Title}: mediana e faixa P10–P90</h3>
+  <svg viewBox={`0 0 ${W2} ${H2}`} role="img" aria-label={sim.chart2Title}>
+    <g class="grid">
+      {ticks.map((a) => (
+        <>
+          <line x1={bx(a)} x2={bx(a)} y1="12" y2={H2 - 30} opacity="0.6" />
+          <text x={bx(a)} y={H2 - 12} text-anchor="middle">{br(a)}</text>
+        </>
+      ))}
+    </g>
+    {keys.map((k, i) => {
+      const s = sim.scenarios[k]; const y = 36 + i * 46; const c = s.color;
+      const censored = s.mc_median > sim.xMax;
+      return <g>
+        <text x="8" y={y + 4}>{s.shortLabel}</text>
+        <line x1={bx(cl(s.mc_p10))} x2={bx(cl(s.mc_p90))} y1={y} y2={y} stroke={c} stroke-width="8" stroke-linecap="round" opacity=".35" />
+        <circle cx={bx(cl(s.mc_median))} cy={y} r="6" fill={censored ? 'var(--surface-elevated)' : c} stroke={c} stroke-width="2.5" />
+        <text x={bx(cl(s.mc_median))} y={y - 11} text-anchor="middle">{fmt(s.mc_median)}</text>
+      </g>;
+    })}
+  </svg>
+  <table class="data">
+    <thead><tr><th>Cenário</th><th>{sim.metricColumnLabel} (mediana)</th><th>Faixa P10–P90</th><th>Simulações que cruzam o limiar</th></tr></thead>
+    <tbody>
+      {keys.map((k) => { const s = sim.scenarios[k]; return <tr><td>{s.label}</td><td>{fmt(s.mc_median)}</td><td>{fmtRange(s.mc_p10, s.mc_p90)}</td><td>{fmtPct(s.mc_fraction_reaching)}</td></tr>; })}
+    </tbody>
+  </table>
+  <p class="meta"><b>Como ler:</b> a <b>mediana</b> é o valor do meio das {sim.n_monte_carlo} simulações; a <b>faixa P10–P90</b> reúne 80% delas (mostrando a variação esperada). O símbolo “&gt;” (círculo vazado no gráfico) indica que a simulação terminou sem cruzar o limiar — é um limite inferior, não uma previsão.</p>
+  <details>
+    <summary>Modelo, parâmetros e reprodução</summary>
+    <p class="mono">{sim.model}</p>
+    <p class="mono">{JSON.stringify(sim.params)} · N={sim.n_monte_carlo} · semente={sim.seed}</p>
+    <p>{sim.disclaimer} Reproduza com <code>python scripts/simulate_{edition}.py</code>.</p>
+  </details>
+</div>
+<script is:inline>
+  document.querySelectorAll('[data-chart]').forEach(function (c) {
+    c.querySelectorAll('.legend button').forEach(function (b) {
+      b.onclick = function () {
+        b.classList.toggle('off');
+        var p = c.querySelector('path[data-key="' + b.dataset.key + '"]');
+        p.style.display = b.classList.contains('off') ? 'none' : '';
+      };
+    });
+  });
+</script>

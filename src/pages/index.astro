@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { editions, categories } from '../data/editions/index.js';
+const today = editions[0];
+---
+<BaseLayout title="Uma edição científica por dia">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <span class="label">Edição #{String(today.number).padStart(2, '0')} · {today.category} · {today.date}</span>
+        <h1>{today.title}</h1>
+        <p class="prose" style="margin:0 0 1.2rem; color: var(--text-secondary)">{today.subtitle}</p>
+        <a class="btn" href={`/edicoes/${today.slug}/`}>Ler a edição de hoje</a>
+      </div>
+      <img src={today.cover} alt={today.coverAlt} />
+    </section>
+    <section class="pillars">
+      <div class="pillar"><b>1 · Estudo real</b>Um artigo científico aberto, com fonte e DOI.</div>
+      <div class="pillar"><b>2 · Dicionário</b>Termos difíceis explicados em português claro.</div>
+      <div class="pillar"><b>3 · Testes</b>Simulações reprodutíveis, sempre rotuladas como exploração.</div>
+      <div class="pillar"><b>4 · Caminhos em aberto</b>O que a ciência ainda não fechou.</div>
+    </section>
+    <section id="arquivo" style="margin-top:3rem">
+      <h2>Arquivo de edições</h2>
+      <div class="filters" id="filters">
+        <button class="on" data-cat="all">Todas</button>
+        {categories.map((c) => <button data-cat={c}>{c}</button>)}
+      </div>
+      <div class="cards-archive">
+        {editions.map((e) => (
+          <a class="acard" href={`/edicoes/${e.slug}/`} data-cat={e.category}>
+            <img src={e.cover} alt={e.coverAlt} loading="lazy" />
+            <div>
+              <span class="label">#{String(e.number).padStart(2, '0')} · {e.category} · {e.readMin} min</span>
+              <h3>{e.title}</h3>
+              <span class="meta">{e.summary}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+  <script is:inline>
+    document.querySelectorAll('#filters button').forEach(function (b) {
+      b.onclick = function () {
+        document.querySelectorAll('#filters button').forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        document.querySelectorAll('.acard').forEach(function (c) {
+          c.style.display = (b.dataset.cat === 'all' || c.dataset.cat === b.dataset.cat) ? '' : 'none';
+        });
+      };
+    });
+  </script>
+</BaseLayout>

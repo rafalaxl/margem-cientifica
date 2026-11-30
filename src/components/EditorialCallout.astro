@@ -1,0 +1,8 @@
+---
+const { type = 'fact', title } = Astro.props;
+const names = { summary: 'Em 1 minuto', fact: 'O que o estudo diz', lab: 'Laboratório & Simulação', conclusion: 'Possível conclusão', 'open-paths': 'Caminhos em aberto' };
+---
+<aside class={`callout ${type}`}>
+  <span class="label">{title ?? names[type]}</span>
+  <slot />
+</aside>
