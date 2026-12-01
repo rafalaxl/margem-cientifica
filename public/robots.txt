@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://margem-cientifica.vercel.app/sitemap.xml
