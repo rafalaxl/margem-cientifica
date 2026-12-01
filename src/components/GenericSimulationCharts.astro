@@ -10,7 +10,7 @@ const sx = (a) => m.l + ((a - xMin) / (xMax - xMin)) * (W - m.l - m.r);
 const sy = (v) => H - m.b - (v / yMax) * (H - m.t - m.b);
 const path = (k) => sim.scenarios[k].series.map((s, i) => `${i ? 'L' : 'M'}${sx(s[0]).toFixed(1)},${sy(s[1]).toFixed(1)}`).join(' ');
 
-function niceTicks(lo, hi, target = 6) {
+function niceTicks(lo, hi, target = 6, includeHi = true) {
   const span = hi - lo;
   const raw = span / target;
   const mag = Math.pow(10, Math.floor(Math.log10(raw || 1)));
@@ -20,12 +20,12 @@ function niceTicks(lo, hi, target = 6) {
   const start = Math.ceil(lo / step) * step;
   for (let v = start; v <= hi + 1e-9; v += step) out.push(Number(v.toFixed(4)));
   if (out[0] > lo && (out[0] - lo) / span > 0.08) out.unshift(lo);
-  if (out[out.length - 1] < hi && (hi - out[out.length - 1]) / span > 0.08) out.push(hi);
+  if (includeHi && out[out.length - 1] < hi && (hi - out[out.length - 1]) / span > 0.08) out.push(hi);
   return out;
 }
 
-const ticks = niceTicks(xMin, xMax, 5);
-const yTicks = niceTicks(0, yMax, 4);
+const ticks = niceTicks(xMin, xMax, 5, true);
+const yTicks = niceTicks(0, yMax, 4, false);
 const W2 = 640, H2 = 64 + keys.length * 46;
 const bx = (a) => 195 + ((a - xMin) / (xMax - xMin)) * (W2 - 245);
 const cl = (a) => Math.max(xMin, Math.min(a, sim.xMax));

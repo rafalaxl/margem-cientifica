@@ -1,0 +1,1 @@
+Usuario notificado em 2026-11-30T22:14:25-03:00 para verificar os termos em https://pubmed.ncbi.nlm.nih.gov/disclaimer/ e https://www.ncbi.nlm.nih.gov/home/about/policies/ e sempre conferir a licenca individual de cada artigo recuperado pela skill pubmed-database.
